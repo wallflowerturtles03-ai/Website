@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeshashwini Kavikondala — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #070d1a;
+      --bg2:       #0b1425;
+      --bg3:       #0f1c30;
+      --card:      #0d1b2e;
+      --border:    rgba(0,200,255,0.12);
+      --cyan:      #00c8ff;
+      --cyan-dim:  rgba(0,200,255,0.15);
+      --cyan-glow: rgba(0,200,255,0.35);
+      --teal:      #00e5c0;
+      --teal-dim:  rgba(0,229,192,0.12);
+      --white:     #e8f4ff;
+      --muted:     #6a8caa;
+      --text:      #b8d4e8;
+      --nav-w:     64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      padding-left: var(--nav-w);
+    }
+
+    /* ── SIDE NAV ── */
+    .sidenav {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: var(--nav-w);
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0;
+      z-index: 200;
+      gap: 8px;
+    }
+
+    .sidenav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+
+    .sidenav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .sidenav-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .sidenav-links a:hover,
+    .sidenav-links a.active {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+    }
+
+    .sidenav-links a::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 52px;
+      background: var(--bg3);
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .sidenav-links a:hover::after { opacity: 1; }
+
+    .sidenav-links svg { width: 18px; height: 18px; }
+
+    .sidenav-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .sidenav-bottom a {
+      color: var(--muted);
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidenav-bottom a:hover { color: var(--cyan); }
+    .sidenav-bottom svg { width: 16px; height: 16px; }
+
+    /* ── MAIN CONTENT ── */
+    main { width: 100%; }
+
+    /* ── SECTION BASE ── */
+    section {
+      min-height: 100vh;
+      padding: 80px 60px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ── HERO ── */
+    #home {
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,200,255,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,229,192,0.05) 0%, transparent 60%),
+        var(--bg);
+      overflow: hidden;
+    }
+    .social-btn {
+     display: inline-flex;
+     align-items: center;
+     gap: 8px;
+     padding: 12px 22px;
+     border: 2px solid #00c8ff;
+     border-radius: 50px;
+     color: #00c8ff;
+     text-decoration: none;
+     font-weight: 600;
+     font-size: 0.95rem;
+
+     background: rgba(0, 200, 255, 0.08);
+
+      transition: all 0.3s ease; 
+    }
+
+     .social-btn svg {
+     width: 18px;
+     height: 18px;
+    }
+
+     .social-btn:hover,
+     .social-btn:focus {
+     background: #00c8ff;
+     color: #081b29;
+     transform: translateY(-3px);
+     box-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+    }
+
+
+    /* grid lines bg */
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 28px;
+      animation: fadeDown 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 0 0 6px rgba(0,200,255,0.08), 0 0 40px rgba(0,200,255,0.25);
+      overflow: hidden;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .home-social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .home-social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--cyan);
+      color: var(--bg);
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+  
+    .hero-photo-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0,200,255,0.3);
+      animation: spin 12s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s 0.15s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-greeting {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-greeting strong {
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .hero-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      color: var(--teal);
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-role .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--teal);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      background: var(--cyan);
+      color: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 20px rgba(0,200,255,0.3);
+    }
+
+    .btn-primary:hover {
+      background: #33d4ff;
+      box-shadow: 0 0 30px rgba(0,200,255,0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      background: transparent;
+      color: var(--cyan);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid var(--cyan);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--cyan-dim);
+      box-shadow: 0 0 16px rgba(0,200,255,0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary svg, .btn-secondary svg { width: 14px; height: 14px; }
+
+    /* ── STATS ROW ── */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.3s ease forwards;
+      opacity: 0;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--cyan);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SECTION HEADER ── */
+    .sec-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .sec-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .sec-eyebrow::before,
+    .sec-eyebrow::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--cyan);
+      opacity: 0.4;
+    }
+
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-title em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    /* ── ABOUT SECTION ── */
+    #about {
+      background:
+        radial-gradient(ellipse 50% 60% at 90% 50%, rgba(0,229,192,0.05) 0%, transparent 70%),
+        var(--bg2);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .about-card:hover {
+      border-color: rgba(0,200,255,0.3);
+      box-shadow: 0 0 30px rgba(0,200,255,0.08);
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--teal));
+      border-radius: 12px 12px 0 0;
+    }
+
+    .about-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .about-card-icon svg { width: 20px; height: 20px; color: var(--cyan); }
+
+    .about-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .highlight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(0,200,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .highlight-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .highlight-value {
+      font-size: 1px;
+      font-weight: 500;
+      color: var(--white);
+    }
+  
+
+    /* ── RESUME SECTION ── */
+    #resume {
+      background:
+        radial-gradient(ellipse 50% 60% at 10% 50%, rgba(0,200,255,0.05) 0%, transparent 70%),
+        var(--bg);
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .resume-left h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .resume-left p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tool-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0,200,255,0.2);
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+    }
+
+    .resume-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resume-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--cyan));
+    }
+
+    .resume-card-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+
+    .resume-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .resume-card-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .resume-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-meta-item {
+      background: rgba(0,200,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .resume-meta-item label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .resume-meta-item span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 15px 22px;
+      background: var(--cyan);
+      color: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 20px rgba(0,200,255,0.25);
+    }
+
+    .download-btn:hover {
+      background: #33d4ff;
+      box-shadow: 0 0 32px rgba(0,200,255,0.4);
+      transform: translateY(-1px);
+    }
+
+    .download-btn svg { width: 16px; height: 16px; }
+
+    .resume-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 36px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ── SCROLL HINT ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .scroll-hint span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollPulse 2s 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.4; transform: scaleY(1); }
+      50%      { opacity: 1;   transform: scaleY(0.5); }
+    }
+
+    /* ── GLOW DIVIDER ── */
+    .glow-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--teal), transparent);
+      opacity: 0.3;
+      margin: 0;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      min-height: 240px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,13,26,0.28), rgba(7,13,26,0.75));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .project-card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .project-card-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .project-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.15);
+      color: var(--cyan);
+    }
+
+    .project-card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--cyan);
+      color: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 1;
+    }
+
+    .project-card-link:hover {
+      background: #33d4ff;
+      transform: translateY(-1px);
+    }
+
+    .project-card.gray {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .project-card.gray::before {
+      background: rgba(255,255,255,0.04);
+    }
+
+    .project-card.gray .project-card-title {
+      color: var(--muted);
+    }
+
+    .project-card.gray .project-card-desc {
+      color: rgba(255,255,255,0.65);
+    }
+
+    .project-card.gray .project-card-link {
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .project-card.gray .project-card-link:hover {
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      body { padding-left: 0; padding-bottom: 60px; }
+
+      .sidenav {
+        top: auto; bottom: 0; left: 0; right: 0;
+        width: 100%; height: 56px;
+        flex-direction: row;
+        padding: 0 16px;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        justify-content: space-around;
+      }
+
+      .sidenav-logo { display: none; }
+      .sidenav-links { flex-direction: row; }
+      .sidenav-bottom { flex-direction: row; padding: 0; border-top: none; border-left: 1px solid var(--border); padding-left: 16px; }
+
+      section { padding: 60px 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .resume-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; padding: 28px 24px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDE NAV -->
+  <nav class="sidenav">
+    <img src="portfolio2/profile-photo.jpeg" alt="Yeshashwini Kavikondala" class="sidenav-photo" style="width:40px;height:40px;border-radius:8px;object-fit:cover;margin-bottom:24px;" />
+    <div class="sidenav-links">
+      <a href="#home" data-label="Home" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><polyline points="9 21 9 12 15 12 15 21"/>
+        </svg>
+      </a>
+      <a href="#about" data-label="About">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </a>
+      <a href="#projects" data-label="Projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          <rect x="2" y="7" width="20" height="14" rx="2"/> 
+        </svg>
+      </a>
+      <a href="#resume" data-label="Resume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="sidenav-bottom">
+      <a href="https://www.linkedin.com/in/yeshashwini-kavikondala-b561b4328" target="_blank" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M12 10v7M12 13a3 3 0 016 0v4"/>
+        </svg>
+      </a>
+      <a href="https://github.com/wallflowerturtles03-ai" target="_blank" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+        </svg>
+      </a>
+      <a href="mailto:m2024bsass033@stud.tiss.ac.in" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8l10 6 10-6"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero-photo-wrap">
+        <div class="hero-photo">
+          <img src="portfolio2\profile-photo.jpeg" alt="Yeshashwini Kavikondala" />
+          
+        </div>
+        <div class="hero-photo-ring"></div>
+      </div>
+
+      <div class="home-social-links">
+       <a href="https://www.linkedin.com/in/yeshashwini-kavikondala-b561b4328"
+       target="_blank"
+       rel="noreferrer noopener"
+       class="social-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="4"/>
+      <path d="M7 10v7M7 7v.01M12 10v7M12 13a3 3 0 016 0v4"/>
+    </svg>
+    <span>LinkedIn</span>
+  </a>
+
+  <a href="https://github.com/wallflowerturtles03-ai"
+     target="_blank"
+     rel="noreferrer noopener"
+     class="social-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+
+  <a href="mailto:m2024bsass033@stud.tiss.ac.in"
+     target="_blank"
+     rel="noreferrer noopener"
+     class="social-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="M2 8l10 6 10-6"/>
+    </svg>
+    <span>Email Me</span>
+  </a>
+
+</div>
+
+      <!--!ehheeh-->
+      <div class="hero-content">
+        <p class="hero-greeting">Hi, I'm <strong>Yeshashwini</strong> Kavikondala</p>
+        <p class="hero-role">Analytics &amp; Sustainability Student<span class="cursor"></span></p>
+        <p class="hero-desc">
+          STEM undergraduate at TISS Mumbai
+          I am an Analytics and Sustainability student passionate about using data analytics, geospatial technologies, and experimental design to solve real-world challenges and support evidence-based decision making.
+      </p>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-header">
+        <p class="sec-eyebrow">About Me</p>
+        <h2 class="sec-title">My <em>Journey</em></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M3 12h2M19 12h2M12 3v2M12 19v2M5.6 5.6l1.4 1.4M16.9 16.9l1.5 1.5M5.6 18.4l1.4-1.4M16.9 7.1l1.5-1.5"/>
+            </svg>
+          </div>
+          <h3>Who I Am</h3>
+          <p>STEM undergraduate at Tata Institute of Social Sciences, Mumbai,
+             Interests in data analytics, geospatial technologies, sustainability research, and experimental design. 
+             My academic and project experience spans data visualization, statistical analysis, GIS applications, and the design and evaluation of experiments to support evidence-based decision making.
+             I enjoy transforming complex datasets into actionable insights that contribute to sustainable and impactful outcomes.
+             My goal is to apply analytical, experimental, and data-driven approaches to sustainability, resource management, and real-world decision-making challenges.</p>
+          <div class="about-highlights">
+           </div>
+          </div>
+    
+        <div class="about-card">
+          <div class="about-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>Technical Toolkit</h3>
+          <p>Through coursework and projects, I have developed the following skills</p>
+          <div class="tools-grid" style="margin-top:20px;">
+            <span class="tool-tag">Python</span>
+            <span class="tool-tag">R</span>
+            <span class="tool-tag">Tableau</span>
+            <span class="tool-tag">Power BI</span>
+            <span class="tool-tag">Experimental Design (DOE)</span>
+            <span class="tool-tag">GIS</span>
+            <span class="tool-tag">SQL</span>
+            <span class="tool-tag">Excel</span>
+            <span class="tool-tag">Research</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <!-- PROJECTS -->
+    <section id="projects"
+     style="
+     background:
+     linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+     url('portfolio2/Untitled design.jpg');
+     background-size: cover;
+     background-position: center;
+     background-repeat: no-repeat;
+     ">
+      
+      
+      <div class="sec-header">
+        <p class="sec-eyebrow">Projects</p>
+        <h2 class="sec-title">Recent <em>Work</em></h2>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" style="background-image: url ('portfolio2/Untitled design.jpg');" >
+          <div class="project-card-content">
+            <h3 class="project-card-title">Rural Household Consumption Survey Analysis</h3>
+            <p class="project-card-desc">Data driven insights and statistical modeling.</p>
+            <div class="project-tags">
+              <span class="project-tag">R programming</span>
+              <span class="project-tag">EDA</span>
+            </div>
+            <a href="https://github.com/wallflowerturtles03-ai/Statistical-Analysis-on-R" target="_blank" class="project-card-link">View Repo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3 class="project-card-title">GIS Spatial Analysis</h3>
+            <p class="project-card-desc">Spatial patterns and risk zones mapped using ArcGIS.</p>
+            <div class="project-tags">
+              <span class="project-tag">GIS</span>
+              <span class="project-tag">ArcGIS</span>
+              <span class="project-tag">Spatial</span>
+            </div>
+            <a href="https://github.com/wallflowerturtles03-ai/GIS" target="_blank" class="project-card-link">View Repo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3 class="project-card-title">Data Visualization Dashboards</h3>
+            <p class="project-card-desc">Interactive dashboard for data visualization and analysis.</p>
+            <div class="project-tags">
+              <span class="project-tag">Power BI</span>
+              <span class="project-tag">Tableau</span>
+              <span class="project-tag">Dashboards</span>
+            </div>
+            <a href="https://github.com/wallflowerturtles03-ai/Emission-Analysis-Dashboard-on-PowerBI" target="_blank" class="project-card-link">View Repo- Power BI</a>
+            <a href="https://github.com/wallflowerturtles03-ai/Global-superstor-data-on-Tableau" target="_blank" class="project-card-link">View Repo- Tableau</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3 class="project-card-title">Sustainability Dashboard</h3>
+            <p class="project-card-desc">Interactive sustainability metrics on the emmision data built with ArcGIS.</p>
+            <div class="project-tags">
+              <span class="project-tag">ArcGIS</span>
+              <span class="project-tag">Dashboards</span>
+            </div>
+            <a href="https://github.com/wallflowerturtles03-ai/SDG-7-Dashboard-on-ArcGIS" target="_blank" class="project-card-link">View Repo</a>
+          </div>
+        </article>
+          
+
+        <article class = "project-card">
+         <div class="project-card-content">
+          <h3 class="project-card-title">Data science Virtual Job Simulation</h3>
+          <p class="project-card-desc">A simulated work environment to practice and improve job-related skills.</p>
+          <div class="project-tags">
+           <span class="project-tag">Python</span>
+           <span class="project-tag">Data Cleaning and EDA</span>
+          </div>
+          <a href="https://github.com/wallflowerturtles03-ai/Data-Science-Job-Simulation" target="_blank" class="project-card-link">View Repo</a>
+        </div>
+        </article>
+
+         <article class="project-card gray">
+          <div class="project-card-content">
+            <h3 class="project-card-title">Stay tuned for more projects!</h3>
+            <p class="project-card-desc">More projects coming soon!</p>
+          </div>
+        </article>
+       
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <!--Research--->
+<section id="research">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Research</div>
+    <h2 class="sec-title">Academic Work</h2>
+  </div>
+
+  <div class="project-grid" style="max-width:1080px; margin: 0 auto;">
+    <!-- Main paper card -->
+    <!---article class="project-card" style="padding:24px;">
+      <div class="project-card-content">
+        <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1;min-width:260px;">
+            <h3 class="project-card-title">Tourism and Sustainable Development Goals: Evidence from Nainital, Uttarakhand</h3>
+            <p class="project-card-desc" style="margin-top:8px;">
+              Assesses how tourism activity in Nainital aligns with SDGs 5, 6, 8, 10, 11, and 12 using primary survey data collected across five stakeholder groups. Applies Social Exchange Theory, Doxey's Irritation Index, and Butler's TALC as the theoretical lens.
+            </p>
+
+            <div class="project-tags" style="margin-top:14px;">
+              <span class="project-tag">SDG Framework</span>
+              <span class="project-tag">Social Exchange Theory</span>
+              <span class="project-tag">Doxey's Index</span>
+              <span class="project-tag">Butler's TALC</span>
+              <span class="project-tag">Python · GIS</span>
+            </div>
+          </div>
+
+          <div style="width:260px;min-width:220px;">
+            <-- Status badge -->
+            <!--div style="display:flex;justify-content:flex-end;">
+              <span style="display:inline-block;background:#ffb020;color:#081b29;padding:6px 12px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:0.06em;">
+                In Progress
+              </span>
+            </div>
+
+            <!-- Meta boxes (re-using resume-meta styles for consistency) >
+            <div class="resume-meta" style="margin-top:14px;display:grid;grid-template-columns:1fr;gap:10px;padding-top:12px;">
+              <div class="resume-meta-item">
+                <label>Fieldsite</label>
+                <span>Nainital, Uttarakhand</span>
+              </div>
+              <div class="resume-meta-item">
+                <label>Data type</label>
+                <span>Primary survey</span>
+              </div>
+              <div class="resume-meta-item">
+                <label>Word count</label>
+                <span>4,000–6,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disabled action + note ->
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+          <a class="project-card-link" style="background:rgba(255,255,255,0.08);color:var(--muted);pointer-events:none;cursor:default;">
+            Read Paper
+          </a>
+          <div class="resume-note">Available once published</div>
+        </div>
+      </div>
+</article>
+
+    <!-- Smaller dashed placeholder card below -->
+     <article class="project-card" style="border-style:dashed;padding:18px;min-height:120px;">
+      <div class="project-card-content" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h4 class="project-card-title" style="font-size:16px;margin-bottom:6px;color:var(--muted);font-weight:700;">GIS in Archelogy-- coming soon</h4>
+          <p class="project-card-desc" style="margin:0;font-size:13px;color:rgba(255,255,255,0.75);">Co-authoring a paper.</p>
+        </div>
+
+        <div style="text-align:right;">
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px;">Planned</span>
+        </div>
+      </div>
+    </article>
+
+
+    
+    <article class="project-card" style="border-style:dashed;padding:18px;min-height:120px;">
+      <div class="project-card-content" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h4 class="project-card-title" style="font-size:16px;margin-bottom:6px;color:var(--muted);font-weight:700;">Urban fieldwork paper — coming soon</h4>
+          <p class="project-card-desc" style="margin:0;font-size:13px;color:rgba(255,255,255,0.75);">Planned urban fieldwork output.</p>
+        </div>
+
+        <div style="text-align:right;">
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px;">Planned</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+      
+
+    <!-- RESUME -->
+    <section id="resume">
+      <div class="sec-header">
+        <p class="sec-eyebrow">Resume</p>
+        <h2 class="sec-title">My <em>Background</em></h2>
+      </div>
+
+      <div class="resume-grid">
+        <div class="resume-left">
+          <h3>Academic & Research Focus</h3>
+          <p>My academic background, technical skills, research experience, and analytics projects focused on data-driven decision making. 
+             Download my full resume to learn more about my experiences in fieldwork and research oriented projects.</p>
+          <div class="tools-grid">
+           
+      
+          </div>
+        </div>
+
+        <div class="resume-card">
+          <p class="resume-card-eyebrow">// document</p>
+          <h3 class="resume-card-title">Resume</h3>
+          <p class="resume-card-sub">
+           
+          </p>
+
+          <div class="resume-meta">
+            <div class="resume-meta-item">
+              <label>Degree</label>
+              <span>BSc Analytics & Sustainability</span>
+            </div>
+            <div class="resume-meta-item">
+              <label>Year</label>
+              <span>2024–2028</span>
+            </div>
+            <div class="resume-meta-item">
+              <label>Format</label>
+              <span>PDF</span>
+            </div>
+            <div class="resume-meta-item">
+              <label>Status</label>
+              <span>Available</span>
+            </div>
+          </div>
+
+          <!-- Replace href="#" with path to your PDF when ready -->
+          <a href="portfolio2/Resume.docx" class="download-btn" download>
+            Download Resume
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 1v9M4 7l4 4 4-4M2 13h12"/>
+            </svg>
+          </a>
+          <p class="resume-note">// Doc · Updated 06/2026</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="footer-copy">// © 2025 Yeshashwini Kavikondala</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.sidenav-links a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`.sidenav-links a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Scroll-in animations
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.style.animation = 'fadeUp 0.7s ease forwards';
+          fadeObserver.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.about-card, .resume-card, .resume-left, .sec-header').forEach(el => {
+      el.style.opacity = '0';
+      fadeObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
