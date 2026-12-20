@@ -284,17 +284,15 @@
     }
 
     .hero-greeting {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(28px, 4vw, 48px);
-      font-weight: 400;
-      color: var(--white);
+      width: min(100%, 640px);
+      height: clamp(96px, 14vw, 128px);
       margin-bottom: 6px;
-      letter-spacing: -0.01em;
     }
 
-    .hero-greeting strong {
-      font-weight: 700;
-      color: var(--cyan);
+    #dotName {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
     .hero-role {
@@ -1046,7 +1044,9 @@
 
       <!--!ehheeh-->
       <div class="hero-content">
-        <p class="hero-greeting">Hi, I'm <strong>Yeshashwini</strong> Kavikondala</p>
+        <div class="hero-greeting">
+          <canvas id="dotName" role="img" aria-label="Yeshashwini Kavikondala"></canvas>
+        </div>
         <p class="hero-role"><!--Analytics &amp; Sustainability Student--> ( Ohh I love messy datasets )<span class="cursor"></span></p>
         <p class="hero-desc">
           STEM undergraduate at TISS Mumbai
@@ -1395,6 +1395,58 @@
   </main>
 
   <script>
+    const dotName = document.getElementById('dotName');
+
+    function drawDotName() {
+      const width = dotName.clientWidth;
+      const height = dotName.clientHeight;
+      if (!width || !height) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      dotName.width = Math.round(width * dpr);
+      dotName.height = Math.round(height * dpr);
+
+      const mask = document.createElement('canvas');
+      mask.width = dotName.width;
+      mask.height = dotName.height;
+      const maskContext = mask.getContext('2d');
+      maskContext.scale(dpr, dpr);
+      maskContext.fillStyle = '#fff';
+      maskContext.textAlign = 'center';
+      maskContext.textBaseline = 'middle';
+
+      const lines = ['YESHASHWINI', 'KAVIKONDALA'];
+      const lineHeight = height / lines.length;
+      lines.forEach((line, index) => {
+        let fontSize = Math.min(56, lineHeight * 0.8);
+        maskContext.font = `700 ${fontSize}px Syne, sans-serif`;
+        while (maskContext.measureText(line).width > width * 0.96) {
+          fontSize -= 1;
+          maskContext.font = `700 ${fontSize}px Syne, sans-serif`;
+        }
+        maskContext.fillText(line, width / 2, lineHeight * (index + 0.5));
+      });
+
+      const pixels = maskContext.getImageData(0, 0, mask.width, mask.height).data;
+      const context = dotName.getContext('2d');
+      context.clearRect(0, 0, dotName.width, dotName.height);
+      context.fillStyle = '#00c8ff';
+
+      const spacing = Math.max(4, Math.round(5 * dpr));
+      for (let y = 0; y < mask.height; y += spacing) {
+        for (let x = 0; x < mask.width; x += spacing) {
+          if (pixels[(y * mask.width + x) * 4 + 3] > 128) {
+            context.beginPath();
+            context.arc(x, y, spacing * 0.35, 0, Math.PI * 2);
+            context.fill();
+          }
+        }
+      }
+    }
+
+    document.fonts.ready.then(drawDotName);
+    window.addEventListener('resize', drawDotName);
+
     // Active nav highlight on scroll
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.sidenav-links a');
